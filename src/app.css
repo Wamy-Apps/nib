@@ -166,14 +166,10 @@ textarea {
   font-size: 28px;
 }
 
-.editor textarea {
+.cm-host {
   flex: 1;
-  border: 0;
-  outline: none;
-  background: transparent;
+  min-height: 0;
   font-size: 15px;
-  line-height: 1.7;
-  resize: none;
 }
 
 .empty {
