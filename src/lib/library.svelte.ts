@@ -69,7 +69,7 @@ class Library {
     this.note = name;
   }
 
-  private async flush() {
+  async flush() {
     clearTimeout(this.saveTimer);
     const { notebook, note, content } = this;
     if (!this.dirty || !notebook || !note) return;
