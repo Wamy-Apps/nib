@@ -1,27 +1,27 @@
 :root {
   color-scheme: light dark;
-  --bg: #fafbfc;
-  --panel: #f1f4f8;
-  --panel-alt: #f6f8fb;
-  --text: #1c2230;
-  --muted: #7a8499;
-  --border: #e2e7ef;
-  --hover: #e6ebf3;
-  --selected: #dce7fb;
+  --bg: #ffffff;
+  --panel: #ececee;
+  --panel-alt: #f5f5f6;
+  --text: #1d1d20;
+  --muted: #77777d;
+  --border: #dedee2;
+  --hover: #e3e3e6;
+  --selected: #dbe6fb;
   --accent: #2563eb;
   --radius: 8px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #14171c;
-    --panel: #191d24;
-    --panel-alt: #1d222a;
-    --text: #e6e9ef;
-    --muted: #8590a3;
-    --border: #272d38;
-    --hover: #242a34;
-    --selected: #1e3254;
+    --bg: #1d1d20;
+    --panel: #28282e;
+    --panel-alt: #222226;
+    --text: #ffffff;
+    --muted: #8e8e95;
+    --border: #38383d;
+    --hover: #323238;
+    --selected: #2a3d60;
     --accent: #5b8def;
   }
 }
@@ -52,7 +52,7 @@ textarea {
 
 .app {
   display: grid;
-  grid-template-columns: 200px 280px 1fr;
+  grid-template-columns: 64px 280px 1fr;
   height: 100vh;
 }
 
@@ -74,16 +74,17 @@ textarea {
   justify-content: space-between;
   gap: 8px;
   height: 48px;
-  padding: 0 12px 0 16px;
+  padding: 0 12px;
 }
 
 .pane h2 {
+  flex: 1;
   margin: 0;
   overflow: hidden;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--muted);
+  color: var(--text);
+  text-align: center;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -118,7 +119,7 @@ textarea {
 }
 
 .row .title {
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .row .date {
@@ -157,19 +158,20 @@ textarea {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  padding: 40px 56px 0;
+  padding: 56px 40px 0;
   background: var(--bg);
 }
 
-.editor h1 {
-  margin: 0 0 16px;
-  font-size: 28px;
+.editor h1,
+.cm-host {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
 }
 
-.cm-host {
-  flex: 1;
-  min-height: 0;
-  font-size: 15px;
+.editor h1 {
+  margin-block: 0 16px;
+  font-size: 28px;
 }
 
 .empty {
@@ -187,4 +189,80 @@ textarea {
   background: var(--text);
   color: var(--bg);
   transform: translateX(-50%);
+}
+
+.notebook-icon {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.rail {
+  position: relative;
+  z-index: 1;
+}
+
+.rail header {
+  justify-content: center;
+  padding: 0;
+}
+
+.rail .new-item {
+  position: absolute;
+  top: 10px;
+  left: 8px;
+  z-index: 1;
+  width: 220px;
+}
+
+.rail ul {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+}
+
+.notebook {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  cursor: pointer;
+}
+
+.notebook:hover {
+  background: var(--hover);
+}
+
+.notebook.selected {
+  background: var(--selected);
+}
+
+.notebook.selected::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: -10px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+}
+
+.header-spacer {
+  flex-shrink: 0;
+  width: 28px;
+}
+
+.pane header .new-item {
+  flex: 1;
+}
+
+.pane header:has(.new-item) h2,
+.pane header:has(.new-item) .header-spacer {
+  display: none;
 }

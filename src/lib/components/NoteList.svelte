@@ -12,10 +12,13 @@
 
 <section class="pane notes">
   <header>
-    <h2>{library.notebook ?? "Notes"}</h2>
     {#if library.notebook}
       <NewItem placeholder="New note" onsubmit={(name) => library.addNote(name)} />
+    {:else}
+      <span class="header-spacer"></span>
     {/if}
+    <h2>{library.notebook ?? "Notes"}</h2>
+    <span class="header-spacer"></span>
   </header>
   <ul>
     {#each library.notes as note (note.name)}
